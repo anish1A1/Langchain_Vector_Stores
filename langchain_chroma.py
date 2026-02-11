@@ -1,8 +1,13 @@
 from langchain_huggingface.embeddings import HuggingFaceEndpointEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
 
 embedding = HuggingFaceEndpointEmbeddings(
-    model_name = "Qwen/Qwen3-VL-Embedding-8B"
+    repo_id="sentence-transformers/all-mpnet-base-v2"
 )
 from langchain_core.documents import Document
 
@@ -33,7 +38,7 @@ docs = [doc1, doc2, doc3, doc4, doc5]
 
 vector_store = Chroma(
     embedding_function=embedding,
-    persist_directory='my_chroma_db',
+    persist_directory='chroma_db',
     collection_name='sample'
 )
 # Here collection refers to table in a database, here we are writing the name of the table "sample".
